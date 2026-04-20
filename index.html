@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillLink | Professional Growth for Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+        /* =========================================
+           ROOT VARIABLES & DESIGN TOKENS
+           ========================================= */
+        :root {
+            --primary: #2563eb;    
+            --primary-light: #eff6ff;
+            --secondary: #64748b;  
+            --accent: #3b82f6;     
+            --bg: #f8fafc;         
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --error: #ef4444;
+            --success: #22c55e;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+ 
+        /* =========================================
+           GLOBAL STYLES
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+ 
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg);
+        }
+ 
+        /* =========================================
+           NAVIGATION (STICKY)
+           ========================================= */
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+ 
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .nav-links { list-style: none; display: flex; gap: 1rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); background: var(--primary-light); }
+ 
+        /* =========================================
+           LAYOUT & REUSABLE CLASSES
+           ========================================= */
+        .container { max-width: 1100px; margin: auto; padding: 0 20px; }
+        .page { 
+            display: none; 
+            padding: 80px 0; 
+            min-height: 85vh;
+            animation: fadeIn 0.5s ease;
+        }
+        .page.active { display: block; }
+ 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+ 
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.2rem; margin-bottom: 1rem; color: var(--text-main); }
+        .section-header p { color: var(--secondary); max-width: 650px; margin: auto; }
+ 
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f5f9;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+ 
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-main:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3); }
+ 
+        /* =========================================
+           HOME SECTION
+           ========================================= */
+        #home .hero { text-align: center; padding: 60px 0; }
+        #home i.hero-icon { font-size: 4rem; color: var(--primary); margin-bottom: 2rem; }
+        #home h1 { font-size: 3.5rem; margin-bottom: 1.5rem; line-height: 1.2; }
+        .motive { font-style: italic; color: var(--secondary); margin: 2rem 0; font-size: 1.2rem; }
+ 
+        /* =========================================
+           COMMUNICATION SECTION
+           ========================================= */
+        .comm-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+        .tag-bad { background: #fee2e2; color: var(--error); }
+        .tag-good { background: #dcfce7; color: var(--success); }
+        .comm-box { padding: 15px; border-radius: 8px; margin-bottom: 10px; font-size: 0.95rem; }
+        .informal { background: #fffafb; border-left: 4px solid var(--error); }
+        .formal { background: #f7fff9; border-left: 4px solid var(--success); }
+ 
+        /* =========================================
+           INTERVIEW SECTION (VIDEOS & ARTICLES)
+           ========================================= */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0; overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+ 
+        .article-card h4 { margin-bottom: 8px; color: var(--text-main); }
+        .article-card p { font-size: 0.9rem; color: var(--secondary); margin-bottom: 15px; flex-grow: 1; }
+        .read-more { color: var(--primary); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: 0.2s; }
+        .read-more:hover { gap: 10px; color: var(--accent); }
+ 
+        /* =========================================
+           ASSISTANT SECTION (CHAT)
+           ========================================= */
+        .chat-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            height: 550px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .chat-window { flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+        .msg { padding: 12px 16px; border-radius: 15px; max-width: 80%; font-size: 0.95rem; line-height: 1.4; }
+        .bot { background: var(--primary); color: white; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .user { background: #e2e8f0; color: var(--text-main); align-self: flex-end; border-bottom-right-radius: 2px; }
+        .chat-input { padding: 20px; background: white; display: flex; gap: 10px; border-top: 1px solid #e2e8f0; }
+        #chat-input-field { flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; }
+        .faq-box { padding: 15px; background: #fff; border-top: 1px solid #e2e8f0; max-height: 120px; overflow-y: auto; font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; }
+        .faq-chip { background: var(--primary-light); color: var(--primary); padding: 5px 12px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+        .faq-chip:hover { background: var(--primary); color: white; }
+ 
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer { text-align: center; padding: 40px 0; color: var(--secondary); font-size: 0.9rem; border-top: 1px solid #e2e8f0; margin-top: 60px; }
+ 
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem !important; }
+            .nav-links { display: none; } /* Simplified for demo */
+        }
+</style>
+</head>
+<body>
+ 
+    <nav>
+<div class="logo"><i class="fas fa-bolt"></i> SkillLink</div>
+<ul class="nav-links">
+<li><a onclick="showPage('home')" id="link-home" class="active">Home</a></li>
+<li><a onclick="showPage('comms')" id="link-comms">Communication</a></li>
+<li><a onclick="showPage('interview')" id="link-interview">Interviews</a></li>
+<li><a onclick="showPage('cv')" id="link-cv">CV</a></li>
+<li><a onclick="showPage('bot')" id="link-bot">Assistant</a></li>
+<li><a onclick="showPage('opps')" id="link-opps">Opportunities</a></li>
+</ul>
+</nav>
+ 
+    <div class="container">
+ 
+        <section id="home" class="page active">
+<div class="hero">
+<i class="fas fa-rocket hero-icon"></i>
+<h1>Prepare for Your <span style="color:var(--primary)">Next Step</span></h1>
+<p style="font-size: 1.2rem; color: var(--secondary); max-width: 750px; margin: auto;">
+                    Welcome! In this platform you will find different sections that will help you prepare for your internship interview and improve your professional skills.
+</p>
+<p class="motive">"The best way to predict the future is to create it."</p>
+<button class="btn-main" onclick="showPage('comms')">Start Exploring</button>
+</div>
+<div class="grid" style="margin-top: 50px;">
+<div class="card" style="text-align: center;">
+<i class="fas fa-lightbulb" style="color:var(--primary); font-size: 1.5rem; margin-bottom: 15px;"></i>
+<h4>Quick Tip</h4>
+<p style="font-size: 0.9rem; color: var(--secondary);">Research the company for 30 minutes before every interview. It makes you stand out.</p>
+</div>
+<div class="card" style="text-align: center;">
+<i class="fas fa-clock" style="color:var(--primary); font-size: 1.5rem; margin-bottom: 15px;"></i>
+<h4>Quick Tip</h4>
+<p style="font-size: 0.9rem; color: var(--secondary);">Arrive 10 minutes early to virtual or in-person meetings to test your setup.</p>
+</div>
+</div>
+</section>
+ 
+        <section id="comms" class="page">
+<div class="section-header">
+<h2>Professional Communication</h2>
+<p>Mastering professional language is essential for technical students. It shows respect, maturity, and readiness for the industry.</p>
+</div>
+<div class="grid">
+<div class="card">
+<i class="fas fa-envelope" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Asking for a Space</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"Yo, do you guys have any internships available?"</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"Good morning, I am interested in learning more about your internship program."</div>
+</div>
+<div class="card">
+<i class="fas fa-calendar" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Confirming Attendance</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"Cool, see u tomorrow at 9 then."</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"Thank you for the invitation. I confirm my attendance at the scheduled time."</div>
+</div>
+<div class="card">
+<i class="fas fa-file-alt" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Sending Documents</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"Here's my CV, let me know."</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"Please find my resume attached for your consideration. I look forward to your feedback."</div>
+</div>
+<div class="card">
+<i class="fas fa-question-circle" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Asking for Details</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"So what am I actually going to do there?"</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"Could you please provide more details regarding the specific responsibilities of this role?"</div>
+</div>
+<div class="card">
+<i class="fas fa-clock" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Running Late</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"Stuck in traffic, be there soon."</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"I apologize for the delay due to traffic. I expect to arrive in approximately 10 minutes."</div>
+</div>
+<div class="card">
+<i class="fas fa-user-friends" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Meeting the Team</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"Hey everyone, I'm the new intern guy."</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"Hello team, it is a pleasure to meet you all. I'm excited to start my internship here."</div>
+</div>
+<div class="card">
+<i class="fas fa-comment-slash" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Declining an Offer</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"Thanks but I found something better."</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"I appreciate the offer, but I have decided to move forward with another opportunity."</div>
+</div>
+<div class="card">
+<i class="fas fa-hands-helping" style="color:var(--primary); margin-bottom: 15px;"></i>
+<h4>Asking for Feedback</h4>
+<div class="comm-box informal"><span class="comm-tag tag-bad">Informal</span><br>"How'd I do? Was I okay?"</div>
+<div class="comm-box formal"><span class="comm-tag tag-good">Formal</span><br>"I would appreciate any feedback you have regarding my performance during the interview."</div>
+</div>
+</div>
+</section>
+ 
+        <section id="interview" class="page">
+<div class="section-header">
+<h2>Ace Your Interview</h2>
+<p>Interviews are more than just a test; they are a conversation to see if you and the company are a good fit. Preparation reduces nerves and builds confidence.</p>
+</div>
+ 
+            <div class="grid">
+<div class="card">
+<h3><i class="fas fa-question" style="color:var(--primary)"></i> Common Questions</h3>
+<div style="margin-top: 20px;">
+<p><strong>Tell me about yourself:</strong> Focus on your studies, technical skills, and why you chose this career.</p>
+<br>
+<p><strong>Strengths & Weaknesses:</strong> Be honest. Choose a real weakness but explain how you are improving it.</p>
+<br>
+<p><strong>Expected Salary:</strong> As an intern, express your interest in learning while acknowledging the company's standard stipend.</p>
+<br>
+<p><strong>Why should we hire you?</strong> Highlight your eagerness to learn, your technical foundation, and your reliability.</p>
+</div>
+</div>
+<div class="card">
+<h3><i class="fas fa-user-check" style="color:var(--primary)"></i> Body Language Tips</h3>
+<ul style="list-style: none; margin-top: 20px;">
+<li style="margin-bottom: 12px;"><i class="fas fa-check" style="color:var(--success)"></i> Maintain eye contact to show honesty.</li>
+<li style="margin-bottom: 12px;"><i class="fas fa-check" style="color:var(--success)"></i> Sit up straight to project energy.</li>
+<li style="margin-bottom: 12px;"><i class="fas fa-check" style="color:var(--success)"></i> Use hand gestures to appear more open.</li>
+<li style="margin-bottom: 12px;"><i class="fas fa-check" style="color:var(--success)"></i> Smile naturally to build rapport.</li>
+</ul>
+</div>
+</div>
+ 
+            <h3 style="text-align: center; margin: 3rem 0 1.5rem;">🎥 Video Resources</h3>
+<div class="video-grid">
+<div class="video-container"><iframe src="https://www.youtube.com/embed/S1Yv6_8vXpM"></iframe></div>
+<div class="video-container"><iframe src="https://www.youtube.com/embed/n_Uis6Z_D_Q"></iframe></div>
+<div class="video-container"><iframe src="https://www.youtube.com/embed/Z0X9_m_C6zE"></iframe></div>
+<div class="video-container"><iframe src="https://www.youtube.com/embed/Kcm6uTz_fS0"></iframe></div>
+<div class="video-container"><iframe src="https://www.youtube.com/embed/HG68Ymazo18"></iframe></div>
+<div class="video-container"><iframe src="https://www.youtube.com/embed/7_aAv2maS_0"></iframe></div>
+</div>
+ 
+            <div style="margin-top: 4rem;">
+<div class="section-header">
+<h2>Expert Advice</h2>
+<p>Explore trusted resources to strengthen your interview skills and gain confidence before applying.</p>
+</div>
+<div class="grid">
+<div class="card article-card">
+<i class="fas fa-file-medical" style="color:var(--primary); margin-bottom: 10px;"></i>
+<h4>Fundación Adecco</h4>
+<p>A comprehensive guide with practical tips to face your first job interview with success.</p>
+<a href="https://fundacionadecco.org/blog/consejos-para-una-entrevista-de-trabajo/" target="_blank" class="read-more">Read More →</a>
+</div>
+<div class="card article-card">
+<i class="fas fa-users" style="color:var(--primary); margin-bottom: 10px;"></i>
+<h4>ForHuman MX</h4>
+<p>Key perspectives on what candidates should prepare and what employers expect to see.</p>
+<a href="https://forhuman.mx/blog/entrevista-trabajo-consejos-candidatos-empleadores/" target="_blank" class="read-more">Read More →</a>
+</div>
+<div class="card article-card">
+<i class="fas fa-search-plus" style="color:var(--primary); margin-bottom: 10px;"></i>
+<h4>Indeed Career Advice</h4>
+<p>Trusted global expert advice on preparation, common mistakes, and interview etiquette.</p>
+<a href="https://www.indeed.com/career-advice/interviewing" target="_blank" class="read-more">Read More →</a>
+</div>
+</div>
+</div>
+</section>
+ 
+        <section id="cv" class="page">
+<div class="section-header">
+<h2>The Perfect Resume</h2>
+<p>As a student, your CV should highlight what you <strong>know how to do</strong>. Focus on technical skills and projects.</p>
+</div>
+<div class="card" style="max-width: 700px; margin: auto;">
+<h3 style="margin-bottom: 15px;">CV Structure:</h3>
+<ul style="margin-left: 20px; color: var(--text-muted);">
+<li><strong>Personal Data:</strong> Name, professional email, and phone.</li>
+<li><strong>Professional Profile:</strong> 3 lines about your goals and field.</li>
+<li><strong>Education:</strong> Your school and technical major.</li>
+<li><strong>Skills:</strong> Software, tools, or machinery you can use.</li>
+<li><strong>Projects:</strong> Describe a complex workshop or school project.</li>
+</ul>
+<div style="margin-top: 3rem; text-align: center;">
+<a href="cv-template.pdf" download class="btn-main">
+<i class="fas fa-download"></i> Download Template (PDF)
+</a>
+</div>
+</div>
+</section>
+ 
+        <section id="bot" class="page">
+<div class="section-header">
+<h2>SkillLink Assistant</h2>
+<p>Select a question from the chips below or type your inquiry to get instant advice.</p>
+</div>
+<div class="chat-container">
+<div class="chat-window" id="chat-window">
+<div class="msg bot">Hello! I'm your SkillLink guide. Select a question or type a keyword to start.</div>
+</div>
+<div class="faq-box" id="faq-chips"></div>
+<div class="chat-input">
+<input type="text" id="chat-input-field" placeholder="Ask about 'salary', 'strengths', or type a number...">
+<button class="btn-main" onclick="handleChat()" style="padding: 10px 20px;">Send</button>
+</div>
+</div>
+</section>
+ 
+        <section id="opps" class="page">
+<div class="section-header">
+<h2>Where to Look</h2>
+<p>Don't wait for companies to call you. Use these platforms to find your first professional experience.</p>
+</div>
+<div class="grid">
+<div class="card">
+<i class="fab fa-linkedin" style="color:#0a66c2; font-size: 2rem;"></i>
+<h4>LinkedIn</h4>
+<p>Build your network and search for "Internship" roles.</p>
+<a href="https://www.linkedin.com" target="_blank" class="read-more">Visit Site →</a>
+</div>
+<div class="card">
+<i class="fas fa-search" style="color:var(--primary); font-size: 2rem;"></i>
+<h4>Indeed</h4>
+<p>Great for finding technical and industrial roles locally.</p>
+<a href="https://www.indeed.com" target="_blank" class="read-more">Visit Site →</a>
+</div>
+<div class="card">
